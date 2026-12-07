@@ -8,14 +8,21 @@
 - Run `git clone <url>`
 - Your repo: `git clone https://github.com/slumpisaac/cis106.git`
 - This creates a new folder named `cis106` in the folder you ran the command from. Move into it with `cd cis106`
-- Check that it worked with `ls` and `git status`
-- Note: the URL has one `/` after `github.com`, not two
 
 ### How to use the git commands
-One-time setup (so your commits are labeled with your name):
-- `git config --global user.name "slumpisaac"`
-- `git config --global user.email "your-email@example.com"`
+- `git pull` downloads the newest changes from GitHub into your folder
+- `git add .` stages all the changed files so they are ready to be saved
+- `git commit -m "message"` saves the staged changes with a short message that describes them
+- `git push` uploads your commits to GitHub
 
+Order to use them:
+```bash
+cd cis106
+git pull
+git add .
+git commit -m "message"
+git push
+```
 Typical workflow in your `cis106` repo:
 - `git status` shows which files changed
 - `git add lab1.md` stages a file (`git add .` stages everything)
@@ -55,7 +62,6 @@ git push
 - Unzip it later: `sudo apt install -y unzip`, then `unzip CIS_106.zip`
 
 ## What are Absolute paths and relative paths?
-
 Absolute path: starts at `/` (the root directory) and works from anywhere.
 - `cd /home/isaac/projects/report`
 - Create a file with an absolute path: `touch /home/isaac/Documents/lab1.md`
@@ -66,8 +72,7 @@ Relative path: starts from the folder you are currently in, so it does not begin
 - Create a file with a relative path: `touch Documents/lab1.md` (from `/home/isaac`)
 - `cd ..` goes to the parent directory, and `cd ../..` goes up two levels
 - `.` is the current directory, and `~` is your home directory
-
-Tip: run `pwd` to see where you are, which tells you what a relative path will mean.
+- You can run `pwd` to see where you are.
 
 ## How to work with the manual pages (man command)?
 - `man <command>` opens the full manual for a command
@@ -98,7 +103,7 @@ Tip: run `pwd` to see where you are, which tells you what a relative path will m
 
 ## How to append the output of a command to a file
 - Use `>>`: `command >> file`
-- Examples:
+### Examples
 - `echo "New line" >> /home/isaac/note1.md` adds a line to the end of the file
 - `cat /home/isaac/note2.md >> /home/isaac/note1.md` adds the contents of one file to the end of another
 - `date >> /home/isaac/note1.md` adds the current date and time
@@ -109,7 +114,7 @@ Tip: run `pwd` to see where you are, which tells you what a relative path will m
 - A pipe `|` takes the output of the command on its left and uses it as the input of the command on its right.
 - Format: `command1 | command2 | command3`
 - When to use it: when you want to chain small commands together without making temporary files.
-- Examples:
+### Examples
 - `cat /home/isaac/note1.md | grep Linux | sort` finds lines containing `Linux`, then sorts them
 - `head -n 10 notes7.txt | tail -n 6` shows lines 5 through 10 of the file
 - `cut -d':' -f1 /etc/passwd | sort -u | wc -l` counts the unique usernames on the system
@@ -130,11 +135,6 @@ Wildcards are shell patterns that let one pattern match many filenames. The shel
 - `[a-z]` means one character in a range. Example: `rm log[1-5].txt` removes `log1.txt` through `log5.txt`
 - `[!abc]` means one character NOT in the set. Example: `cp [!.]* backup/` copies files that don't start with a dot
 
-More examples for copying and moving:
-- `mv [fhns]*.html components/` moves `footer.html`, `header.html`, `navbar.html`, and `sidebar.html`
-- `ls *.txt` lists `notes.txt` and `todo.txt`, but not `photo.jpg`
-- Gotcha: if nothing matches, some commands get the literal pattern (`ls *.xyz` complains the file doesn't exist).
-
 ## How to use brace expansion (for creating entire directory structures in a single command)
 - `{a,b,c}` builds several names from one pattern. A comma separates siblings, and a `/` goes one level deeper.
 - `mkdir -p` creates parent directories, and `-v` prints each directory as it's created.
@@ -150,11 +150,6 @@ Nested branches:
 mkdir -pv project/site/{old,new}/{code/{scripts,markup},assets/{imgs,mp3,mp4}}
 ```
 Inside both `old` and `new`, it creates `code/scripts`, `code/markup`, `assets/imgs`, `assets/mp3`, `assets/mp4`.
-
-Several top-level directories:
-```bash
-mkdir -pv {app,components,data,pages,assets/{css,images},config/deploy}
-```
 
 ## How to create a simple "hello world" shell script
 1. Open the terminal (Activities, type "Terminal," press Enter)
@@ -190,145 +185,145 @@ echo "Welcome to $course"
 echo "Your home directory is $HOME"
 ```
 
-## Commands
+# Commands
 
-### awk
+## awk
 - Definition: processes text by splitting each line into fields (columns), then printing or filtering them.
 - Syntax: `awk 'pattern { action }' file`
 - `$0` is the whole line, and `$1`, `$2`, `$3` are the first, second, and third fields
-- Examples:
+### Examples
 - `awk '{ print $1, $2 }' /home/isaac/note1.md` prints the 1st and 2nd words of every line
 - `awk '/Linux/ { print NR ": " $0 }' /home/isaac/note1.md` prints each line containing `Linux` with its line number
 
-### cat
+## cat
 - Definition: views, combines, or creates files right in the terminal.
 - Syntax: `cat [options] file...`
 - `-n` numbers all lines, `-b` numbers only non-blank lines, `-s` squeezes multiple blank lines into one
-- Examples:
+### Examples
 - `cat notes7.txt` prints the whole file
 - `cat notes1.txt notes2.txt notes3.txt` displays all three files one after another
 - `cat -n notes7.txt` prints the file with line numbers
 - `cat /home/isaac/note2.md >> /home/isaac/note1.md` appends one file to another
 
-### cp
+## cp
 - Definition: copies files or directories from one location to another, leaving the original in place.
 - Syntax: `cp [options] source destination`
 - `-r` copies a directory and everything inside it
-- Examples:
+### Examples
 - `cp lab1.md Downloads/` copies a file into the Downloads folder
 - `cp lab1.md lab2.md Downloads/` copies multiple files at once
 - `cp -r CIS_106 Downloads/` copies the full directory and its contents
 - `cp *.jpg backup/` copies all `.jpg` files using a wildcard
 
-### cut
+## cut
 - Definition: pulls out parts of each line, like a column from a CSV file or the first few characters.
 - Syntax: `cut [options] file`
 - `-d 'X'` sets the delimiter to X (default is Tab)
 - `-f LIST` selects fields (columns)
 - `-c LIST` selects character positions
-- Examples:
+### Examples
 - `cut -d',' -f1 data.csv` shows the 1st column of a CSV file
 - `cut -d':' -f1 /etc/passwd` lists all the usernames on the system
 
-### grep
+## grep
 - Definition: searches a file or input for lines that match a pattern.
 - Syntax: `grep [options] pattern file`
 - `-i` ignores upper and lower case
 - `-v` shows lines that do not match
 - `-n` shows the line number of each match
-- Examples:
+### Examples
 - `grep Linux /home/isaac/note1.md` prints every line containing `Linux`
 - `grep -in "linux" /home/isaac/note1.md /home/isaac/note2.md` finds `linux` in any case in both files, with line numbers
 - `cat /home/isaac/note1.md | grep Linux | sort` uses grep in a pipe
 - `grep Linux /home/isaac/note1.md > /home/isaac/note2.md` saves only the matching lines to a file
 
-### head
+## head
 - Definition: shows the beginning of a file. By default it shows the first 10 lines.
 - Syntax: `head [options] file`
 - `-n N` shows the first N lines
 - `-c N` shows the first N bytes
 - `-n -N` shows everything except the last N lines
-- Examples:
+### Examples
 - `head notes7.txt` prints the first 10 lines
 - `head -n 3 notes7.txt` prints only the first 3 lines
 - `head -n 10 notes7.txt | tail -n 6` shows lines 5 through 10
 
-### ls
+## ls
 - Definition: shows what files and folders are inside a folder.
 - Syntax: `ls [options] [path]`
 - `-l` long format, `-a` shows all files including hidden ones, `-h` human-readable sizes
-- Examples:
+### Examples
 - `ls` lists the current directory
 - `ls -l` shows details
 - `ls -a` shows hidden files
 - `ls -lh` shows details with readable sizes
 - `ls *.txt` lists only `.txt` files
 
-### man
+## man
 - Definition: displays the manual page for a command.
 - Syntax: `man <command>`, or `man -k <keyword>` to search all pages
-- Examples:
+### Examples
 - `man ls` opens the manual for `ls`
 - `man free` opens the manual for `free`
 - `man -k memory` searches all man pages for "memory"
 - Inside a page: `/word` searches, `n` goes to the next match, `q` quits
 
-### mkdir
+## mkdir
 - Definition: creates one or more new directories.
 - Syntax: `mkdir [options] directory...`
 - `-p` creates parent directories as needed, `-v` prints each directory as it's created
-- Examples:
+### Examples
 - `mkdir CIS_106` creates a directory named `CIS_106`
 - `mkdir folder1 folder2` makes two separate folders
 - `mkdir -p CIS_106/Labs/lab1` creates a nested path in one command
 - `mkdir -pv assets/{imgs,video}/{large,small}` uses brace expansion
 
-### mv
+## mv
 - Definition: moves files to another location or renames them.
 - Syntax: `mv source destination`
-- Examples:
+### Examples
 - `mv lab1.md lab2.md` renames `lab1.md` to `lab2.md` (if no `lab2.md` exists yet)
 - `mv lab1.md ~/Downloads/` moves the file to another directory
 - `mv lab1.md lab2.md ~/Downloads/` moves both files into Downloads
 - `mv img?.png pics/` moves several files using a wildcard
 
-### tac
+## tac
 - Definition: `cat` spelled backwards. It prints a file with the last line first.
 - Syntax: `tac file`
-- Examples:
+### Examples
 - `tac notes7.txt` prints the last line first and the first line last
 - `tac notes1.txt notes2.txt` shows `notes1.txt` backwards, then `notes2.txt` backwards (file order stays the same)
 
-### tail
+## tail
 - Definition: shows the end of a file. By default it shows the last 10 lines.
 - Syntax: `tail [options] file`
 - `-n N` shows the last N lines
 - `-n +N` starts at line N and shows everything to the end
 - `-f` follows the file as it grows (useful for live logs)
-- Examples:
+### Examples
 - `tail notes7.txt` prints the last 10 lines
 - `tail -n 3 notes7.txt` prints only the last 3 lines
 - `tail -n +5 notes7.txt` prints from line 5 to the end
 
-### touch
+## touch
 - Definition: creates a new empty file, or updates the access and modification timestamps of an existing file without changing its content.
 - Syntax: `touch file...`
-- Examples:
+### Examples
 - `touch lab1.md` creates an empty file
 - `touch lab1.md lab2.md lab3.md` creates three files at the same time
 - `touch lab1.md` on an existing file updates its timestamp
 
-### tr
+## tr
 - Definition: translates or deletes characters from input. It reads from a pipe or redirect, not from a filename.
 - Syntax: `tr [options] set1 [set2]`
 - `-d` deletes characters, `-s` squeezes repeated characters into one
-- Examples:
+### Examples
 - `echo "hello" | tr 'a-z' 'A-Z'` outputs `HELLO`
 - `echo "hello world" | tr -d 'o'` outputs `hell wrld`
 - `echo "a    b" | tr -s ' '` squeezes the repeated spaces into one
 - `cat notes7.txt | tr 'a-z' 'A-Z'` converts a file's text to uppercase
 
-### tree
+## tree
 - Definition: displays directories and files as an indented tree structure. It may not be installed by default.
 - Install and verify (from your notes):
 - `sudo apt update` then `sudo apt install tree`
@@ -336,7 +331,7 @@ echo "Your home directory is $HOME"
 - `tree --version` shows the version number
 - Syntax: `tree [options] [directory]` options below are
 - `-a` shows hidden files, `-L N` limits the depth to N levels, `-d` shows directories only
-- Examples:
+### Examples
 - `tree` shows the current directory as a tree
 - `tree -L 2` shows only two levels deep
 - `tree CIS_106` shows the tree for a specific directory
