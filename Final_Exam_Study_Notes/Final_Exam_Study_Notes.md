@@ -53,7 +53,7 @@ git push
 ### How to convert a Markdown file to PDF
 - One common way is `pandoc`: `sudo apt install -y pandoc texlive-latex-base`
 - Then run `pandoc lab1.md -o lab1.pdf`
-- Another option is a VS Code extension that exports Markdown to PDF. Use whichever method your class showed.
+- Another option is a VS Code extension that exports Markdown to PDF.
 
 ## How to compress (zip) a directory/folder in Debian
 - Install zip: `sudo apt install -y zip`
