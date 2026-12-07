@@ -4,7 +4,7 @@
 
 ### How to clone a GitHub repository 
 - Install git first: `sudo apt update` then `sudo apt install -y git`
-- Copy the repository URL from GitHub (green Code button)
+- Copy the repository URL from GitHub
 - Run `git clone <url>`
 - Your repo: `git clone https://github.com/slumpisaac/cis106.git`
 - This creates a new folder named `cis106` in the folder you ran the command from. Move into it with `cd cis106`
@@ -152,7 +152,7 @@ mkdir -pv project/site/{old,new}/{code/{scripts,markup},assets/{imgs,mp3,mp4}}
 Inside both `old` and `new`, it creates `code/scripts`, `code/markup`, `assets/imgs`, `assets/mp3`, `assets/mp4`.
 
 ## How to create a simple "hello world" shell script
-1. Open the terminal (Activities, type "Terminal," press Enter)
+1. Open the terminal
 2. Create the file: `touch hello.sh`
 3. Open it in an editor: `nano hello.sh`
 4. Type:
@@ -160,9 +160,9 @@ Inside both `old` and `new`, it creates `code/scripts`, `code/markup`, `assets/i
 #!/bin/bash
 echo "Hello, World!"
 ```
-5. Save and exit nano: `Ctrl + O`, Enter, then `Ctrl + X`
-6. Make it executable: `chmod +x hello.sh`
-7. Run it: `./hello.sh`
+1. Save and exit nano: `Ctrl + O`, Enter, then `Ctrl + X`
+2. Make it executable: `chmod +x hello.sh`
+3. Run it: `./hello.sh`
 
 - The first line `#!/bin/bash` tells the system to run the script with bash.
 - You can also run it with `bash hello.sh` without `chmod`.
@@ -175,7 +175,7 @@ Your notes cover how variables work in the shell, and the same rules apply insid
 - Environment variables are made by the system, like `HOME`, `PATH`, and `USER` (`echo $HOME`)
 - User-defined variables are ones you make yourself. Add `export` if child processes need them: `export course`
 
-Example script (the script layout is standard, not from your notes):
+Example script:
 ```bash
 #!/bin/bash
 name="Isaac"
@@ -218,7 +218,7 @@ echo "Your home directory is $HOME"
 ## cut
 - Definition: pulls out parts of each line, like a column from a CSV file or the first few characters.
 - Syntax: `cut [options] file`
-- `-d 'X'` sets the delimiter to X (default is Tab)
+- `-d 'X'` sets the delimiter to X 
 - `-f LIST` selects fields (columns)
 - `-c LIST` selects character positions
 ### Examples
@@ -325,7 +325,6 @@ echo "Your home directory is $HOME"
 
 ## tree
 - Definition: displays directories and files as an indented tree structure. It may not be installed by default.
-- Install and verify (from your notes):
 - `sudo apt update` then `sudo apt install tree`
 - `which tree` shows `/usr/bin/tree` if it's installed
 - `tree --version` shows the version number
